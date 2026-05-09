@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>左派·右派·左倾·右倾·左翼·右翼 一看就懂</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Noto Serif SC', 'serif'],
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        left: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        right: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .spectrum-gradient {
+            background: linear-gradient(90deg, #dc2626 0%, #f87171 25%, #fbbf24 50%, #60a5fa 75%, #1e40af 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .active-tab {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+        }
+        .inactive-tab {
+            background: white;
+            color: #4b5563;
+        }
+        .inactive-tab:hover {
+            background: #f3f4f6;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: relative;
+        }
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid currentColor;
+            top: -4px;
+            left: -4px;
+            opacity: 0.3;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .comparison-slider {
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #dc2626, #fbbf24, #2563eb);
+            outline: none;
+        }
+        .comparison-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #1e3a8a;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        @keyframes slideInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slide-in-right {
+            animation: slideInRight 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        @keyframes slideInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-slate-900">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-left-600 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-right-600 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gold-500 rounded-full blur-3xl opacity-30"></div>
+        </div>
+
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/80 text-sm mb-8 fade-in">
+                <i class="fas fa-landmark"></i>
+                <span>政治概念通俗解读</span>
+            </div>
+
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight text-shadow fade-in" style="animation-delay: 0.1s">
+                左派·右派<br>
+                <span class="text-gold-400">左倾·右倾</span><br>
+                左翼·右翼
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed fade-in" style="animation-delay: 0.2s">
+                六个词，三组概念，很多人一辈子都没搞明白。<br class="hidden md:block">
+                用大白话+生活案例，一次性彻底讲清楚。
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in" style="animation-delay: 0.3s">
+                <button onclick="scrollToSection('origin')" class="px-8 py-4 bg-gradient-to-r from-left-600 to-left-500 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-book-open"></i>
+                    从源头讲起
+                </button>
+                <button onclick="scrollToSection('compare')" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white rounded-xl font-bold text-lg hover:bg-white/20 transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-balance-scale"></i>
+                    直接对比
+                </button>
+            </div>
+
+            <!-- Mini Spectrum Preview -->
+            <div class="mt-16 max-w-3xl mx-auto fade-in" style="animation-delay: 0.4s">
+                <div class="flex justify-between text-xs text-slate-400 mb-2 font-medium">
+                    <span>激进变革</span>
+                    <span>中间</span>
+                    <span>保守守旧</span>
+                </div>
+                <div class="h-3 rounded-full spectrum-gradient shadow-inner"></div>
+                <div class="flex justify-between mt-2 text-sm">
+                    <span class="text-left-400 font-bold">左</span>
+                    <span class="text-gold-400 font-bold">中</span>
+                    <span class="text-right-400 font-bold">右</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/50 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Origin Story -->
+    <section id="origin" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-medium mb-4">历史起源</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-900 mb-4">这一切，要从法国大革命说起</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">1789年，法国制宪会议。议员们按立场自选座位，左边坐变革派，右边坐保皇派。<br>这一坐，坐出了两百年的政治坐标系。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 slide-in-left">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-left-100 flex items-center justify-center">
+                            <i class="fas fa-hand-fist text-left-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900">左边的人</h3>
+                            <p class="text-sm text-slate-500">平民、工人、小资产阶级</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-left-500 mt-1"></i>
+                            <span>推翻君主制，限制王权</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-left-500 mt-1"></i>
+                            <span>追求平等，反对贵族特权</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-left-500 mt-1"></i>
+                            <span>支持激进改革，打破旧秩序</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-left-50 rounded-lg border-l-4 border-left-500">
+                        <p class="text-left-800 font-medium text-sm">这就是<span class="font-bold">"左派"</span>的由来——想变革、要平等的，坐左边。</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 slide-in-right">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-right-100 flex items-center justify-center">
+                            <i class="fas fa-crown text-right-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900">右边的人</h3>
+                            <p class="text-sm text-slate-500">贵族、教士、既得利益者</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-right-500 mt-1"></i>
+                            <span>维护王权，守护传统秩序</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-right-500 mt-1"></i>
+                            <span>保护贵族和教会特权</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-right-500 mt-1"></i>
+                            <span>主张渐进改良，反对激进革命</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-right-50 rounded-lg border-l-4 border-right-500">
+                        <p class="text-right-800 font-medium text-sm">这就是<span class="font-bold">"右派"</span>的由来——要守旧、保传统的，坐右边。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Concept Cards -->
+    <section id="compare" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block px-3 py-1 bg-white text-slate-600 rounded-full text-sm font-medium mb-4 border border-slate-200">核心概念</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-900 mb-4">三组词，三个维度，千万别混</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">很多人以为这六个词是一回事，其实它们分属完全不同的分类层级。</p>
+            </div>
+
+            <!-- Level 1 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-left-500 to-right-500 text-white flex items-center justify-center font-bold">1</div>
+                    <h3 class="font-serif text-2xl font-bold text-slate-900">第一级：左派 vs 右派</h3>
+                    <span class="px-3 py-1 bg-gold-100 text-gold-700 rounded-full text-xs font-bold">立场之分</span>
+                </div>
+                <p class="text-slate-600 mb-6 ml-13">这是最大的分类，问的是<span class="font-bold text-slate-900">"你站哪边？"</span>——是支持变革平等，还是维护传统秩序？</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                        <div class="flex items-center justify-between mb-6">
+                            <h4 class="text-2xl font-bold text-left-600">左派</h4>
+                            <div class="w-12 h-12 rounded-full bg-left-50 flex items-center justify-center">
+                                <i class="fas fa-dove text-left-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-left-50 rounded-xl">
+                                <p class="text-sm text-left-800 font-bold mb-1">核心主张</p>
+                                <p class="text-slate-700">追求社会平等，支持变革，偏向底层弱势群体利益</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-hand-holding-medical text-left-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">高福利社保</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-balance-scale-left text-left-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">政府干预经济</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-users text-left-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">关注弱势群体</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-leaf text-left-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">进步开放</p>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-left-200 rounded-lg bg-left-50/50">
+                                <p class="text-xs text-left-700"><span class="font-bold">大白话：</span>觉得社会不公，要把富人的饼分一点给穷人，政府要多管管。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 card-hover">
+                        <div class="flex items-center justify-between mb-6">
+                            <h4 class="text-2xl font-bold text-right-600">右派</h4>
+                            <div class="w-12 h-12 rounded-full bg-right-50 flex items-center justify-center">
+                                <i class="fas fa-shield-halved text-right-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-right-50 rounded-xl">
+                                <p class="text-sm text-right-800 font-bold mb-1">核心主张</p>
+                                <p class="text-slate-700">维护传统秩序，强调个人自由，偏向市场效率和既得利益</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-chart-line text-right-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">自由市场</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-building text-right-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">小政府少干预</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-user-shield text-right-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">个人责任</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-center">
+                                    <i class="fas fa-landmark text-right-500 mb-1"></i>
+                                    <p class="text-xs text-slate-600">传统价值</p>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-right-200 rounded-lg bg-right-50/50">
+                                <p class="text-xs text-right-700"><span class="font-bold">大白话：</span>觉得各人凭本事吃饭，政府少管，让市场自己调节，尊重传统。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 2: Left internal -->
+            <div class="mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-left-500 to-left-700 text-white flex items-center justify-center font-bold">2</div>
+                    <h3 class="font-serif text-2xl font-bold text-slate-900">第二级：左倾 vs 右倾</h3>
+                    <span class="px-3 py-1 bg-left-100 text-left-700 rounded-full text-xs font-bold">左派内部路线</span>
+                </div>
+                <p class="text-slate-600 mb-6">这是<span class="font-bold text-slate-900">左派自己人</span>之间的分歧——都认同要变革，但"怎么变"吵起来了。</p>
+
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <div class="absolute -left-4 top-0 bottom-0 w-1 bg-left-300 rounded-full"></div>
+                            <div class="pl-6">
+                                <h4 class="text-xl font-bold text-left-600 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-angles-left"></i>
+                                    "左"倾（带引号）
+                                </h4>
+                                <p class="text-sm text-left-600 font-medium mb-4">激进冒进 · 脱离实际</p>
+
+                                <div class="space-y-3">
+                                    <div class="p-4 bg-left-50 rounded-xl border border-left-100">
+                                        <p class="text-slate-700 text-sm leading-relaxed">
+                                            <span class="font-bold text-left-700">核心问题：</span>油门焊死，不踩刹车。明明地基还没干，非要一个月封顶。条件不成熟硬要上，结果好事变坏事。
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">历史案例</p>
+                                        <p class="text-sm text-slate-700">第五次反围剿，博古等人盲目照搬苏联经验，放弃灵活游击战术，硬碰硬打阵地战，导致红军被迫长征。</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">生活比喻</p>
+                                        <p class="text-sm text-slate-700">刚学会走路就想跑，还没站稳就想飞，结果摔得头破血流。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-4 top-0 bottom-0 w-1 bg-amber-300 rounded-full"></div>
+                            <div class="pl-6">
+                                <h4 class="text-xl font-bold text-amber-600 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-angles-right"></i>
+                                    右倾
+                                </h4>
+                                <p class="text-sm text-amber-600 font-medium mb-4">保守退缩 · 妥协投降</p>
+
+                                <div class="space-y-3">
+                                    <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                                        <p class="text-slate-700 text-sm leading-relaxed">
+                                            <span class="font-bold text-amber-700">核心问题：</span>刹车焊死，甚至挂倒挡。材料都到齐了还在"再等等"，敌人枪口顶脑门上了还在幻想和平共处。
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">历史案例</p>
+                                        <p class="text-sm text-slate-700">陈独秀在大革命后期主张"一切工作归国民党"，放弃武装和领导权，面对屠杀一味妥协，导致革命失败。</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">生活比喻</p>
+                                        <p class="text-sm text-slate-700">该出手时不出手，该硬气时软骨头，白白错失良机，最后被人骑到头上。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-slate-100 rounded-xl text-center">
+                        <p class="text-slate-700 font-medium"><i class="fas fa-lightbulb text-gold-500 mr-2"></i>关键区别：左派右派是<span class="font-bold">立场</span>问题（站哪边），左倾右倾是<span class="font-bold">方法</span>问题（怎么干）。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 3: Right internal -->
+            <div class="mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-right-500 to-right-700 text-white flex items-center justify-center font-bold">3</div>
+                    <h3 class="font-serif text-2xl font-bold text-slate-900">第三级：左翼 vs 右翼</h3>
+                    <span class="px-3 py-1 bg-right-100 text-right-700 rounded-full text-xs font-bold">右派内部路线</span>
+                </div>
+                <p class="text-slate-600 mb-6">这是<span class="font-bold text-slate-900">右派自己人</span>之间的分歧——都认同资本主义，但"怎么搞资本"意见不同。</p>
+
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <div class="absolute -left-4 top-0 bottom-0 w-1 bg-blue-300 rounded-full"></div>
+                            <div class="pl-6">
+                                <h4 class="text-xl font-bold text-blue-600 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-dove"></i>
+                                    左翼（右派中的温和派）
+                                </h4>
+                                <p class="text-sm text-blue-600 font-medium mb-4">改良主义 · 温和调整</p>
+
+                                <div class="space-y-3">
+                                    <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                                        <p class="text-slate-700 text-sm leading-relaxed">
+                                            <span class="font-bold text-blue-700">核心主张：</span>支持资本自由竞争，但反对彻底自由。主张通过改良消除弊端，增加福利缓和矛盾，怕激化冲突把自己也搭进去。
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">现实例子</p>
+                                        <p class="text-sm text-slate-700">美国民主党——不反对资本主义，但支持全民医保、提高最低工资、关注弱势群体。</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">大白话</p>
+                                        <p class="text-sm text-slate-700">" capitalism 可以，但得给工人多分点汤，不然他们造反咱们都完蛋。"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-4 top-0 bottom-0 w-1 bg-indigo-300 rounded-full"></div>
+                            <div class="pl-6">
+                                <h4 class="text-xl font-bold text-indigo-600 mb-2 flex items-center gap-2">
+                                    <i class="fas fa-fist-raised"></i>
+                                    右翼（右派中的强硬派）
+                                </h4>
+                                <p class="text-sm text-indigo-600 font-medium mb-4">保守强硬 · 自由竞争</p>
+
+                                <div class="space-y-3">
+                                    <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
+                                        <p class="text-slate-700 text-sm leading-relaxed">
+                                            <span class="font-bold text-indigo-700">核心主张：</span>强调物竞天择、适者生存。主张充分市场竞争，削减福利，减少政府干预，反对任何对资本主义的改良。
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">现实例子</p>
+                                        <p class="text-sm text-slate-700">美国共和党——主张减税、放松监管、持枪自由、限制移民、强调传统家庭价值。</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg">
+                                        <p class="text-xs text-slate-500 font-bold mb-1">大白话</p>
+                                        <p class="text-sm text-slate-700">" 各凭本事，优胜劣汰。政府别管那么多，穷是自己不努力。"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Comparison Tool -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-medium mb-4">交互工具</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-900 mb-4">一图看懂层级关系</h2>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl p-6 md:p-10 border border-slate-200">
+                <!-- Hierarchy Tree -->
+                <div class="flex flex-col items-center space-y-8">
+                    <!-- Root -->
+                    <div class="w-full max-w-md">
+                        <div class="bg-gradient-to-r from-slate-700 to-slate-800 text-white p-4 rounded-xl text-center font-bold shadow-lg">
+                            政治立场光谱
+                        </div>
+                    </div>
+
+                    <!-- Level 1 branches -->
+                    <div class="w-full grid md:grid-cols-2 gap-8 relative">
+                        <!-- Connector lines -->
+                        <div class="hidden md:block absolute top-0 left-1/4 w-1/2 h-8 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-xl -translate-y-full"></div>
+
+                        <div class="bg-gradient-to-br from-left-500 to-left-600 text-white p-6 rounded-2xl shadow-lg">
+                            <h3 class="font-bold text-xl mb-2"><i class="fas fa-arrow-left mr-2"></i>左派阵营</h3>
+                            <p class="text-left-100 text-sm">追求变革、平等、社会主义方向</p>
+
+                            <div class="mt-4 space-y-3">
+                                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-left-300 rounded-full"></span>
+                                        <span class="font-bold">正确路线</span>
+                                        <span class="text-xs text-left-200 ml-auto">不左不右刚刚好</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 border-l-4 border-red-300">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-red-400 rounded-full animate-pulse"></span>
+                                        <span class="font-bold">"左"倾错误</span>
+                                        <span class="text-xs text-left-200 ml-auto">太激进、冒进</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 border-l-4 border-amber-300">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-amber-400 rounded-full"></span>
+                                        <span class="font-bold">右倾错误</span>
+                                        <span class="text-xs text-left-200 ml-auto">太保守、退缩</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-right-500 to-right-600 text-white p-6 rounded-2xl shadow-lg">
+                            <h3 class="font-bold text-xl mb-2"><i class="fas fa-arrow-right mr-2"></i>右派阵营</h3>
+                            <p class="text-right-100 text-sm">维护传统、秩序、资本主义方向</p>
+
+                            <div class="mt-4 space-y-3">
+                                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 border-l-4 border-blue-300">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-blue-300 rounded-full"></span>
+                                        <span class="font-bold">左翼（改良派）</span>
+                                        <span class="text-xs text-right-200 ml-auto">温和、要改良</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 border-l-4 border-indigo-300">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-indigo-400 rounded-full"></span>
+                                        <span class="font-bold">右翼（强硬派）</span>
+                                        <span class="text-xs text-right-200 ml-auto">极端、要竞争</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Table -->
+                <div class="mt-10 overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-slate-200">
+                                <th class="p-3 text-left rounded-tl-lg">概念</th>
+                                <th class="p-3 text-left">属于哪个阵营</th>
+                                <th class="p-3 text-left">问的是什么</th>
+                                <th class="p-3 text-left">关键词</th>
+                                <th class="p-3 text-left rounded-tr-lg">错误/极端</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white">
+                            <tr class="border-b border-slate-100">
+                                <td class="p-3 font-bold text-left-600">左派</td>
+                                <td class="p-3">独立阵营</td>
+                                <td class="p-3">站哪边？</td>
+                                <td class="p-3">变革、平等、底层</td>
+                                <td class="p-3">—</td>
+                            </tr>
+                            <tr class="border-b border-slate-100 bg-left-50/30">
+                                <td class="p-3 font-bold text-left-500">"左"倾</td>
+                                <td class="p-3">左派内部</td>
+                                <td class="p-3">方法对不对？</td>
+                                <td class="p-3">冒进、激进、盲动</td>
+                                <td class="p-3 text-red-600 font-bold">是错误</td>
+                            </tr>
+                            <tr class="border-b border-slate-100 bg-amber-50/30">
+                                <td class="p-3 font-bold text-amber-600">右倾</td>
+                                <td class="p-3">左派内部</td>
+                                <td class="p-3">方法对不对？</td>
+                                <td class="p-3">保守、妥协、投降</td>
+                                <td class="p-3 text-red-600 font-bold">是错误</td>
+                            </tr>
+                            <tr class="border-b border-slate-100">
+                                <td class="p-3 font-bold text-right-600">右派</td>
+                                <td class="p-3">独立阵营</td>
+                                <td class="p-3">站哪边？</td>
+                                <td class="p-3">保守、传统、市场</td>
+                                <td class="p-3">—</td>
+                            </tr>
+                            <tr class="border-b border-slate-100 bg-blue-50/30">
+                                <td class="p-3 font-bold text-blue-600">左翼</td>
+                                <td class="p-3">右派内部</td>
+                                <td class="p-3">保守到什么程度？</td>
+                                <td class="p-3">改良、福利、温和</td>
+                                <td class="p-3">—</td>
+                            </tr>
+                            <tr class="bg-indigo-50/30">
+                                <td class="p-3 font-bold text-indigo-600">右翼</td>
+                                <td class="p-3">右派内部</td>
+                                <td class="p-3">保守到什么程度？</td>
+                                <td class="p-3">竞争、强硬、极端</td>
+                                <td class="p-3 text-red-600 font-bold">极右翼危险</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real World Examples -->
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block px-3 py-1 bg-white/10 text-slate-300 rounded-full text-sm font-medium mb-4">现实对照</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">现实中的他们，属于哪一类？</h2>
+                <p class="text-slate-400">用真实人物和事件，帮你固化理解</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Example 1 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-left-500/20 flex items-center justify-center">
+                            <i class="fas fa-user-tie text-left-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">罗斯福新政</h4>
+                            <span class="text-xs text-left-400">左派代表</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">大萧条时期打破自由放任传统，政府主动干预经济，建立社保体系，把美国拉出危机泥潭。</p>
+                </div>
+
+                <!-- Example 2 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-right-500/20 flex items-center justify-center">
+                            <i class="fas fa-user-tie text-right-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">撒切尔夫人</h4>
+                            <span class="text-xs text-right-400">右派代表</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">大搞私有化，削减社会福利，主张小政府大市场，强调资本自由流动，弱化政府调控。</p>
+                </div>
+
+                <!-- Example 3 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
+                            <i class="fas fa-users text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">美国民主党</h4>
+                            <span class="text-xs text-blue-400">右派中的左翼</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">不反对资本主义制度，但支持全民医保、提高最低工资、关注弱势群体——右派里的改良派。</p>
+                </div>
+
+                <!-- Example 4 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                            <i class="fas fa-flag text-indigo-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">日本右翼势力</h4>
+                            <span class="text-xs text-indigo-400">右派中的右翼</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">否认侵略历史，美化军国主义，主张强硬排外政策——极端保守的右派代表。</p>
+                </div>
+
+                <!-- Example 5 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center">
+                            <i class="fas fa-bomb text-red-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">王明"左"倾</h4>
+                            <span class="text-xs text-red-400">左派中的错误路线</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">盲目照搬苏联经验，无视敌我力量差距，硬要打阵地战，导致第五次反围剿失败。</p>
+                </div>
+
+                <!-- Example 6 -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center">
+                            <i class="fas fa-handshake text-amber-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">陈独秀右倾</h4>
+                            <span class="text-xs text-amber-400">左派中的错误路线</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">面对国民党屠杀一味妥协退让，放弃武装和领导权，幻想和平共处，导致大革命失败。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Analogies -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block px-3 py-1 bg-white text-slate-600 rounded-full text-sm font-medium mb-4 border border-slate-200">生活比喻</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-900 mb-4">用生活场景，秒懂这些概念</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Analogy 1 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 flex flex-col md:flex-row gap-6 items-start">
+                    <div class="w-full md:w-48 flex-shrink-0">
+                        <div class="aspect-video bg-gradient-to-br from-slate-700 to-slate-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-car text-4xl text-white"></i>
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-2 font-medium">开车比喻</p>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg text-slate-900 mb-3">如果把革命/改革比作开车</h3>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="p-4 bg-left-50 rounded-xl border border-left-100">
+                                <p class="font-bold text-left-700 mb-1">"左"倾</p>
+                                <p class="text-sm text-slate-600">油门焊死，不踩刹车。山路十八弯也全速冲刺，结果翻车掉悬崖。</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-xl border border-green-100">
+                                <p class="font-bold text-green-700 mb-1">正确路线</p>
+                                <p class="text-sm text-slate-600">该踩油门踩油门，该踩刹车踩刹车。看路况开车，安全到达目的地。</p>
+                            </div>
+                            <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                                <p class="font-bold text-amber-700 mb-1">右倾</p>
+                                <p class="text-sm text-slate-600">刹车焊死，甚至挂倒挡。高速路上开20码，被人追尾还挡路。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analogy 2 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 flex flex-col md:flex-row gap-6 items-start">
+                    <div class="w-full md:w-48 flex-shrink-0">
+                        <div class="aspect-video bg-gradient-to-br from-amber-700 to-orange-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-house-chimney text-4xl text-white"></i>
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-2 font-medium">盖房比喻</p>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg text-slate-900 mb-3">如果把建设比作盖房子</h3>
+                        <div class="grid sm:grid-cols-3 gap-4">
+                            <div class="p-4 bg-left-50 rounded-xl border border-left-100">
+                                <p class="font-bold text-left-700 mb-1">"左"倾</p>
+                                <p class="text-sm text-slate-600">地基还没干，硬要一个月封顶。结果楼盖到一半塌了，前功尽弃。</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-xl border border-green-100">
+                                <p class="font-bold text-green-700 mb-1">正确路线</p>
+                                <p class="text-sm text-slate-600">按图纸施工，等水泥凝固再往上盖。稳扎稳打，房子结实。</p>
+                            </div>
+                            <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                                <p class="font-bold text-amber-700 mb-1">右倾</p>
+                                <p class="text-sm text-slate-600">材料到齐了、工人到位了，还在"再等等吧"。结果被人抢先占了地盘。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analogy 3 -->
+                <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 flex flex-col md:flex-row gap-6 items-start">
+                    <div class="w-full md:w-48 flex-shrink-0">
+                        <div class="aspect-video bg-gradient-to-br from-blue-700 to-indigo-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-utensils text-4xl text-white"></i>
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-2 font-medium">分饼比喻</p>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg text-slate-900 mb-3">如果把社会财富比作一张大饼</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="p-4 bg-left-50 rounded-xl border border-left-100">
+                                <p class="font-bold text-left-700 mb-1">左派</p>
+                                <p class="text-sm text-slate-600">"饼要切均匀点，让每个人都能吃饱。"注重公平分配，照顾弱势群体。</p>
+                            </div>
+                            <div class="p-4 bg-right-50 rounded-xl border border-right-100">
+                                <p class="font-bold text-right-700 mb-1">右派</p>
+                                <p class="text-sm text-slate-600">"谁把饼做大谁多分。"注重效率，鼓励竞争，保护私有财产。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Takeaways -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-medium mb-4">总结</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-900 mb-4">记住这三句话，永远不会混</h2>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex items-start gap-4 p-6 bg-gradient-to-r from-left-50 to-transparent rounded-2xl border-l-4 border-left-500">
+                    <div class="w-12 h-12 rounded-full bg-left-500 text-white flex items-center justify-center font-bold text-xl flex-shrink-0">1</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-1">左派右派是<span class="text-left-600">"站队"</span>问题</h3>
+                        <p class="text-slate-600">你要变革平等，还是保守传统？这是立场选择，没有绝对对错，只有适合不适合。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-6 bg-gradient-to-r from-amber-50 to-transparent rounded-2xl border-l-4 border-amber-500">
+                    <div class="w-12 h-12 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xl flex-shrink-0">2</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-1">左倾右倾是<span class="text-amber-600">"方法"</span>问题</h3>
+                        <p class="text-slate-600">都是左派自己人，一个太激进（"左"倾），一个太保守（右倾）。<span class="font-bold">两者都是错误</span>，都会坏事。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-6 bg-gradient-to-r from-right-50 to-transparent rounded-2xl border-l-4 border-right-500">
+                    <div class="w-12 h-12 rounded-full bg-right-500 text-white flex items-center justify-center font-bold text-xl flex-shrink-0">3</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-1">左翼右翼是<span class="text-right-600">"程度"</span>问题</h3>
+                        <p class="text-slate-600">都是右派自己人，一个温和改良（左翼），一个强硬竞争（右翼）。右翼走极端就变成<span class="font-bold text-red-600">极右翼</span>（法西斯、军国主义）。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 p-8 bg-slate-900 rounded-3xl text-center">
+                <i class="fas fa-quote-left text-4xl text-gold-400 mb-4"></i>
+                <p class="text-xl md:text-2xl text-white font-serif leading-relaxed mb-4">
+                    左派右派是<span class="text-gold-400">方向</span>之分，<br>
+                    左倾右倾、左翼右翼是<span class="text-gold-400">同方向内的路线</span>之分。
+                </p>
+                <p class="text-slate-400 text-sm">—— 看完这篇，再看新闻里的这些词，你就是明白人</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-sm">内容整理自公开历史资料与政治学界通用解释，仅供学习参考</p>
+            <p class="text-xs mt-2 text-slate-600">政治立场复杂多元，现实中的划分远比理论模型更动态，请勿简单贴标签</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Add scroll-triggered fade for cards
+        document.querySelectorAll('.card-hover').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                        cardObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cardObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
